@@ -41,6 +41,7 @@ jobs:
 
       - name: Setup Android NDK
         uses: nttld/setup-ndk@v1
+        id: ndk
         with:
           ndk-version: ${{ env.NDK_VERSION }}
           add-to-path: true
@@ -59,6 +60,8 @@ jobs:
         run: flutter pub get
 
       - name: Build APKs
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
         run: dart tool/package.dart android -v
 
       - name: Upload APKs
